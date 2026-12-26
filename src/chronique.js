@@ -52,7 +52,7 @@ const Chronique = (() => {
 
   /* ---------- Meneurs de tous les temps du club ---------- */
   // Les saisons d'un joueur, celle en cours comprise
-  const saisons = (S, p) => (p.car || []).concat(S.archive !== S.yr && p.t >= 0 && p.s[0] ? [{ an: annee(S.yr), t: p.t, s: p.s }] : []);
+  const saisons = (S, p) => (typeof Recits !== 'undefined' ? Recits : require('./recits.js')).parClub(p.car || []).concat(S.archive !== S.yr ? Eng.etapes(p).map(x => ({ an: annee(S.yr), ...x })) : []);
   function cumul(S, p, t = S.me) {
     const l = saisons(S, p).filter(x => x.t === t), g = p.p === 'G';
     const som = i => l.reduce((n, x) => n + x.s[i], 0);

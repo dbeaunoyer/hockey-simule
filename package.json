@@ -1,7 +1,7 @@
 {
   "name": "hockey-simule",
   "private": true,
-  "version": "3.29.0",
+  "version": "3.30.0",
   "license": "UNLICENSED",
   "scripts": {
     "dev": "python3 -m http.server 8000 --directory src",

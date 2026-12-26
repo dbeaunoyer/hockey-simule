@@ -124,9 +124,10 @@
     } catch { cloudOK = false; }
   }
   /* Compte Google : la même partie sur tous les appareils */
-  const VERSION = '3.29.0'; // majeure.mineure.correctif, comme dans package.json
+  const VERSION = '3.30.0'; // majeure.mineure.correctif, comme dans package.json
   // Le journal des nouveautés, la plus récente en premier : une entrée par version publiée
   const NOUVEAUTES = [
+    ['3.30.0', ['Les buts viennent d’un vrai jeu : un revirement, une échappée, un surnombre ou un retour de lancer, avec le nom de celui qui a perdu la rondelle', 'Les habiletés comptent selon la situation : un rapide s’échappe, un costaud prend les retours, un bon relanceur sort la rondelle de sa zone', 'La fiche du joueur montre la saison en cours, avec une ligne par équipe s’il est échangé pendant l’année']],
     ['3.29.0', ['Les DG ont l’opinion de leurs dépisteurs : certains surestiment un jeune, d’autres laissent passer un bon. Chaque DG garde son idée', 'Un DG peut perdre son emploi après de mauvaises saisons. Le nouveau a son style, son plan, et aucune rancune envers toi', 'Le caractère de ton personnel compte et se lit dans sa fiche : ambition, fidélité, franchise, calme ou exigence', 'La carrière d’un joueur change son caractère : un échange, une longue blessure, une coupe, une promesse tenue ou brisée']],
     ['3.27.0', ['Table d’échange : « Demander son prix ». Choisis un joueur ou un choix de l’autre club, et son DG te dit ce qu’il veut en retour', 'Il te propose deux prix quand il le peut, ou te répond franchement que son joueur n’est pas à vendre, et pourquoi', 'Transactions : un onglet Historique avec chaque échange de la ligue, la date, les joueurs, les cotes, les salaires et les choix', 'Partie déjà commencée ? L’historique retrouve tes échanges et la plupart de ceux de la saison en cours']],
     ['3.26.0', ['Lignes : la chimie de chaque trio et de chaque paire est écrite à côté de sa cote, de faible à excellente', 'Touche la chimie pour voir d’où elle vient : matchs ensemble, moral, ambiance, duos et rivaux, et ce qui arrive si quelqu’un sort', 'La chimie se bâtit à deux. Si tu changes un joueur, les deux autres gardent ce qu’ils ont bâti', 'Quand tu déplaces un joueur, un message te dit ce que ça change pour la chimie']],
@@ -1844,7 +1845,8 @@
     <h2>Rivalités</h2><ul class="ls">${Recits.rivalites(S).map(x => `<li ${bande(x.t)}><span class="g">${esc(T(x.t).city)}${x.series ? `<br><span class="mut">${x.series} série${x.series > 1 ? 's' : ''}, ${x.gagnees} gagnée${x.gagnees > 1 ? 's' : ''}</span>` : ''}</span><b>${x.v} V - ${x.d} D</b></li>`).join('')}</ul>`;
   }
   function carriere(p) {
-    const l = p.car || [], g = p.p === 'G';
+    // La saison en cours ferme la liste ; un échange en cours d'année ajoute une ligne par club
+    const l = [...Recits.parClub(p.car || []), ...(S.archive === S.yr ? [] : E.etapes(p).map(x => ({ an: `${2025 + S.yr}-${String(26 + S.yr).slice(-2)}`, ...x, sal: p.k?.sal })))], g = p.p === 'G';
     const fil = [...[Parcours.repeche(S, p)].filter(Boolean).map(r => [String(r.an), `Repêché au ${nieme(r.rang)} rang par ${T(r.t).city}`]), ...(p.fil || [])];
     const parcours = fil.length ? `<h2>Son parcours</h2><ul class="parcours">${fil.slice().reverse().map(([an, x]) => `<li><time>${esc(an)}</time><span>${esc(x)}</span></li>`).join('')}</ul>` : '';
     if (!l.length) return parcours;

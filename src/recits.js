@@ -120,15 +120,19 @@ const Recits = (() => {
     if (S.champ != null) for (const p of Eng.roster(S, S.champ)) { (p.fil ||= []).push([annee(S), 'Champion de la Coupe War Room']); Eng.vivre(S, p, 'coupe'); }
     S.riv = Object.fromEntries(rivalites(S).map(x => [x.t, x]));
     for (const p of S.P) {
-      if (p.t < 0 || !(p.s[0] || p.q[0])) continue;
-      (p.car ||= []).push({ an: annee(S), t: p.t, s: [...p.s], q: [...p.q], sal: p.k?.sal });
+      // Un joueur renvoyé à l'école en fin d'année garde les matchs joués en haut
+      const t = p.t >= 0 ? p.t : p.eq, e = Eng.etapes(p);
+      if (t === undefined || !(p.s[0] || p.q[0])) continue;
+      (p.car ||= []).push({ an: annee(S), t, s: [...p.s], q: [...p.q], sal: p.k?.sal, ...(e.length > 1 ? { e: e.map(x => [x.t, x.s]) } : {}) });
       if (p.p === 'G') { record(S, 'saisonVict', p.s[1], p); record(S, 'saisonBl', p.s[6], p); }
       else { record(S, 'saisonPts', Eng.pts(p.s), p); record(S, 'saisonButs', p.s[1], p); }
     }
   }
+  // Une saison partagée entre deux clubs compte une ligne pour chacun
+  const parClub = l => l.flatMap(x => x.e ? x.e.map(([t, s]) => ({ ...x, t, s, e: undefined })) : [x]);
   // Ce qu'un joueur a fait dans ton uniforme
   function chezNous(S, p) {
-    const l = (p.car || []).filter(x => x.t === S.me), g = p.p === 'G';
+    const l = parClub(p.car || []).filter(x => x.t === S.me), g = p.p === 'G';
     return { saisons: l.length, pj: l.reduce((s, x) => s + x.s[0], 0), total: l.reduce((s, x) => s + (g ? x.s[1] : Eng.pts(x.s)), 0) };
   }
   const merite = (S, p) => { const c = chezNous(S, p); return c.saisons >= 6 || (c.saisons >= 3 && c.total >= (p.p === 'G' ? 70 : 140)); };
@@ -181,6 +185,6 @@ const Recits = (() => {
     }
     return phrases.join(' ');
   }
-  return { brancher, portrait, coach, assurer, apres, regler, rivalites, ajuster, archiver, chandails, honorer, chezNous };
+  return { parClub, brancher, portrait, coach, assurer, apres, regler, rivalites, ajuster, archiver, chandails, honorer, chezNous };
 })();
 if (typeof module !== 'undefined') module.exports = Recits;

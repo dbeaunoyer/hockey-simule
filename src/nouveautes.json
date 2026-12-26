@@ -1,21 +1,17 @@
 {
-  "version": "3.29.0",
+  "version": "3.30.0",
   "points": [
     [
-      "Des DG qui se trompent",
-      "Chacun a l’opinion de ses dépisteurs : il surestime un jeune, ou en laisse passer un bon."
+      "Chaque but a une histoire",
+      "Un revirement, une échappée, un surnombre ou un retour : le direct dit comment c’est arrivé, et par la faute de qui."
     ],
     [
-      "Un DG peut être congédié",
-      "Le nouveau arrive avec son style, son plan et aucune rancune envers toi."
+      "Les joueurs se distinguent",
+      "Un rapide s’échappe, un costaud prend les retours, un bon relanceur sort la rondelle de sa zone."
     ],
     [
-      "Ton personnel a du caractère",
-      "Franc, calme, exigeant, ambitieux ou fidèle : ça change des choses, et c’est dans sa fiche."
-    ],
-    [
-      "La carrière laisse des traces",
-      "Un échange, une blessure, une coupe ou une promesse brisée change le caractère d’un joueur."
+      "Les stats de l’année, par équipe",
+      "Dans la fiche, la saison en cours a sa ligne. Un joueur échangé en a une par équipe."
     ]
   ]
 }
