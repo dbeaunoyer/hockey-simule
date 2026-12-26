@@ -875,7 +875,7 @@ const E = (() => {
         echappee: de ? [`en échappée après un revirement de ${de}`, `seul devant le gardien après avoir volé la rondelle à ${de}`, `en échappée : ${de} s’est fait prendre en zone neutre`] : ['en échappée', 'seul devant le gardien'],
         surnombre: de ? [`au bout d’un surnombre, après une rondelle perdue par ${de}`, `à deux contre un, sur un revirement de ${de}`, `en contre-attaque : ${de} avait perdu la rondelle`] : ['au bout d’un surnombre', 'à deux contre un'],
         revirement: [`après un cadeau de ${de} dans sa zone`, `sur une mauvaise sortie de zone de ${de}`, `en volant la rondelle à ${de} près du filet`],
-        retour: sit.tireur != null ? [`sur le retour du tir de ${this.nm(sit.tireur)}`, 'en sautant sur le retour de lancer'] : ['sur un retour de lancer'],
+        retour: sit.tireur != null ? [`sur le retour du tir de ${this.nm(sit.tireur)}`, 'en sautant sur un retour de lancer'] : ['sur un retour de lancer'],
         deviation: pass !== null ? [`en déviant le tir de ${this.nm(pass)}`, `d’une déviation devant le filet sur le tir de ${this.nm(pass)}`] : ['d’une déviation devant le filet'],
         enclave: ['de l’enclave', 'à bout portant', 'd’un tir vif dans l’enclave'],
         cercle: ['d’un tir sur réception', 'd’un tir des poignets du cercle', 'du haut du cercle'],
